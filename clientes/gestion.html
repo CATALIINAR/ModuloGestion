@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar Gestión</title>
+  <link rel="stylesheet" href="../estilos/styles.css">
+  <script src="../logica/tema.js"></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <h1>Registrar Nueva Gestión</h1>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <button id="btnTema" class="btn btn-secondary" type="button">🌙 Modo Oscuro</button>
+        <a href="detalle.html" class="btn btn-secondary">← Cancelar y volver</a>
+        </div>
+    </header>
+
+  <main class="container">
+    <!-- Resumen rápido del cliente -->
+    <section class="card" style="background-color: #f1f5f9;">
+      <div class="info-grid">
+        <div class="info-item"><span>Cliente</span><strong id="resumenNombre">-</strong></div>
+        <div class="info-item"><span>Crédito</span><strong id="resumenCredito">-</strong></div>
+        <div class="info-item"><span>Saldo en Mora</span><strong id="resumenSaldo" style="color: #dc2626;">-</strong></div>
+        <div class="info-item"><span>Estado</span><strong id="resumenEstado">-</strong></div>
+      </div>
+    </section>
+
+    <!-- Formulario de Gestión -->
+    <section class="card" style="border-top: 4px solid var(--primary);">
+      <div class="card-header">
+        <h2 class="card-title">Datos de la Gestión</h2>
+      </div>
+
+      <form id="formGestion" onsubmit="guardarGestion(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="canal">Canal de Contacto</label>
+            <select id="canal" required>
+              <option value="Llamada">Llamada</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Correo">Correo</option>
+              <option value="SMS">SMS</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="tipificacion">Tipificación</label>
+            <select id="tipificacion" required>
+              <option value="No contesta">No contesta</option>
+              <option value="Acuerdo de pago">Acuerdo de pago</option>
+              <option value="Promesa de pago">Promesa de pago</option>
+              <option value="Renuente al pago">Renuente al pago</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="motivo">Motivo de Mora</label>
+            <select id="motivo" required>
+              <option value="Olvido de pago">Olvido de pago</option>
+              <option value="No aplica">No aplica</option>
+              <option value="Gastos de más">Gastos de más</option>
+              <option value="Desempleo">Desempleo / Calamidad</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">Teléfono Contactado</label>
+            <input id="telefono" type="tel" required>
+          </div>
+
+          <div class="form-group">
+            <label for="tipoAcuerdo">Tipo de Acuerdo</label>
+            <select id="tipoAcuerdo" required>
+              <option value="No aplica">No aplica</option>
+              <option value="Abono">Abono parcial</option>
+              <option value="Acuerdo de pago">Acuerdo de pago total</option>
+              <option value="Condonación">Condonación de intereses</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fecha">Fecha de Acuerdo / Compromiso</label>
+            <input id="fecha" type="date">
+          </div>
+
+          <div class="form-group full-width">
+            <label for="resultado">Observaciones / Resultado de gestión</label>
+            <textarea id="resultado" rows="4" placeholder="Escriba el detalle de la conversación con el cliente..." required></textarea>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem;">
+          <a href="detalle.html" class="btn btn-secondary">Cancelar</a>
+          <button type="submit" class="btn">Guardar Gestión</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="datos/data.js"></script>
+  <script src="logica/index.js"></script>
+
+</body>
+</html>

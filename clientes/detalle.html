@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del Cliente</title>
+  <link rel="stylesheet" href="../estilos/styles.css">
+  <script src="../logica/tema.js"></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <h1>Detalle del Cliente en Mora</h1>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <button id="btnTema" class="btn btn-secondary" type="button">🌙 Modo Oscuro</button>
+        <a href="../index.html" class="btn btn-secondary">← Volver a la lista</a>
+        </div>
+    </header>
+
+  <main class="container">
+    <!-- Ficha de Datos Personales -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Información Personal</h2>
+        <span id="badgeEstado" class="badge badge-danger">-</span>
+      </div>
+      <div class="info-grid">
+        <div class="info-item"><span>Nombre Completo</span><strong id="cliNombre">-</strong></div>
+        <div class="info-item"><span>Cédula</span><strong id="cliCedula">-</strong></div>
+        <div class="info-item"><span>Teléfono</span><strong id="cliTelefono">-</strong></div>
+        <div class="info-item"><span>Correo Electrónico</span><strong id="cliCorreo">-</strong></div>
+      </div>
+    </section>
+
+    <!-- Detalle del Crédito y Botón para ir a Gestionar -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Detalle de la Obligación</h2>
+        <a href="gestion.html" class="btn">+ Registrar Gestión</a>
+      </div>
+      <div class="info-grid">
+        <div class="info-item"><span>Número de Crédito</span><strong id="credNumero">-</strong></div>
+        <div class="info-item"><span>Tipo de Crédito</span><strong id="credTipo">-</strong></div>
+        <div class="info-item"><span>Saldo en Mora</span><strong id="credSaldo" style="color: #dc2626;">-</strong></div>
+        <div class="info-item"><span>Días en Mora</span><strong id="credDias">-</strong></div>
+      </div>
+    </section>
+
+    <!-- Histórico de Gestiones -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Histórico de Gestiones</h2>
+        <span id="contadorGestiones" style="font-size: 0.85rem; color: var(--text-muted);">0 registros</span>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha Registro</th>
+              <th>Canal</th>
+              <th>Tipificación</th>
+              <th>Motivo</th>
+              <th>Teléfono</th>
+              <th>Tipo Acuerdo</th>
+              <th>Fecha Acuerdo</th>
+              <th>Resultado</th>
+            </tr>
+          </thead>
+          <tbody id="historialBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../datos/data.js"></script>
+  <script src="../logica/detalle.js"></script>
+  <script src="logica/tema.js"></script>
+</body>
+</html>
